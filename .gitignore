@@ -1,0 +1,48 @@
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+*.bak
+
+# Backups de base de datos
+backups/
+*.sql.gz
+*.sql.bz2
+
+# Archivos de configuración local
+config.local.*
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de MySQL Workbench
+*.mwb.bak
+
+# Archivos de respaldo automático
+*~
+.#*
+#*#
+
+# Directorios de test
+test_data/
+temp_sql/
+
+# Certificados y claves
+*.pem
+*.key
+*.crt
+*.p12

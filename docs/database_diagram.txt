@@ -1,0 +1,74 @@
+```
+EasyBici - Diagrama de Entidad-Relación (Texto)
+
+┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+│    USUARIOS     │       │   ESTACIONES    │       │   BICICLETAS    │
+├─────────────────┤       ├─────────────────┤       ├─────────────────┤
+│ id_usuario (PK) │       │ id_estacion(PK) │       │ id_bicicleta(PK)│
+│ nombre          │       │ nombre          │       │ numero_serie    │
+│ apellido        │       │ direccion       │       │ modelo          │
+│ email (UQ)      │       │ latitud         │       │ año_fabricacion │
+│ telefono        │       │ longitud        │       │ estado          │
+│ fecha_registro  │       │ capacidad_total │       │ id_estacion_actual (FK)
+│ estado          │       │ estado          │       │ fecha_ultimo_mant│
+└─────────────────┘       │ fecha_instalacion│      │ kilometraje_total│
+        │                 └─────────────────┘       └─────────────────┘
+        │                         │                         │
+        │                         │                         │
+        └──────────┐                │                ┌───────┘
+                   │                │                │
+                   ▼                ▼                ▼
+              ┌─────────────────────────────────────────────┐
+              │              ALQUILERES                     │
+              ├─────────────────────────────────────────────┤
+              │ id_alquiler (PK)                            │
+              │ id_usuario (FK) ──→ USUARIOS                │
+              │ id_bicicleta (FK) ──→ BICICLETAS            │
+              │ id_estacion_inicio (FK) ──→ ESTACIONES      │
+              │ id_estacion_fin (FK) ──→ ESTACIONES         │
+              │ fecha_inicio                                │
+              │ fecha_fin                                   │
+              │ duracion_minutos                            │
+              │ costo_total                                 │
+              │ estado                                      │
+              └─────────────────────────────────────────────┘
+                              │                    │
+                              │                    │
+                              ▼                    ▼
+                    ┌─────────────────┐  ┌─────────────────┐
+                    │     PAGOS       │  │   TARIFAS       │
+                    ├─────────────────┤  ├─────────────────┤
+                    │ id_pago (PK)    │  │ id_tarifa (PK)  │
+                    │ id_alquiler(FK) │  │ nombre          │
+                    │ id_tarifa (FK)  │  │ descripcion     │
+                    │ monto           │  │ precio_por_min  │
+                    │ metodo_pago     │  │ precio_base     │
+                    │ fecha_pago      │  │ minutos_gratis  │
+                    │ estado          │  │ fecha_vigencia_i│
+                    │ ref_transaccion │  │ fecha_vigencia_f│
+                    └─────────────────┘  │ estado          │
+                                         └─────────────────┘
+
+                    ┌─────────────────┐
+                    │ MANTENIMIENTO   │
+                    ├─────────────────┤
+                    │ id_mant (PK)    │
+                    │ id_bicicleta(FK)│ ──→ BICICLETAS
+                    │ tipo_mant       │
+                    │ descripcion     │
+                    │ fecha_inicio    │
+                    │ fecha_fin       │
+                    │ costo           │
+                    │ tecnico_resp    │
+                    │ estado          │
+                    └─────────────────┘
+
+Relaciones:
+- Un USUARIO puede tener múltiples ALQUILERES (1:N)
+- Una BICICLETA puede tener múltiples ALQUILERES (1:N)
+- Una ESTACIÓN puede ser origen/destino de múltiples ALQUILERES (1:N)
+- Un ALQUILER puede tener múltiples PAGOS (1:N)
+- Una TARIFA puede aplicarse a múltiples PAGOS (1:N)
+- Una BICICLETA puede tener múltiples registros de MANTENIMIENTO (1:N)
+- Una BICICLETA puede estar en una ESTACIÓN (N:1)
+```
